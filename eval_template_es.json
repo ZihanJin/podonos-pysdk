@@ -1,0 +1,67 @@
+{
+  "instructions": [
+    {
+      "type": "DO",
+      "instruction": "Escuche cada archivo de audio en un ambiente silencioso, utilizando auriculares de buena calidad. Preste especial atención al realismo del acento, la naturalidad del habla y la prosodia (ritmo, entonación y acentuación)."
+    },
+    {
+      "type": "DO",
+      "instruction": "Evalúe si el audio suena como un hablante nativo de español de España (castellano peninsular). Considere elementos como la pronunciación de la 'z' y 'c' (distinción), el uso de 'vosotros', y la entonación típica del español peninsular."
+    },
+    {
+      "type": "WARNING",
+      "instruction": "Asegúrese de estar en un entorno completamente silencioso antes de comenzar la evaluación. El ruido ambiental puede afectar su percepción del audio y comprometer la calidad de su evaluación."
+    },
+    {
+      "type": "DONT",
+      "instruction": "No evalúe el contenido semántico del texto. Concéntrese únicamente en la calidad del habla: naturalidad, acento, prosodia y pronunciación."
+    }
+  ],
+  "questions": [
+    {
+      "type": "SCORED",
+      "question": "¿Qué tan natural suena este audio?",
+      "description": "Evalúe la naturalidad general del habla, considerando prosodia, ritmo, entonación y fluidez. 5 = Completamente natural, 1 = Completamente artificial.",
+      "options": [
+        { "label_text": "5 - Completamente natural, indistinguible de un humano" },
+        { "label_text": "4 - Mayormente natural, con imperfecciones mínimas" },
+        { "label_text": "3 - Moderadamente natural, con algunos problemas notables" },
+        { "label_text": "2 - Poco natural, con problemas evidentes" },
+        { "label_text": "1 - Completamente artificial o robótico" }
+      ]
+    },
+    {
+      "type": "NON_SCORED",
+      "question": "Si el audio NO suena completamente natural (puntuación < 5), ¿cuáles son los problemas detectados?",
+      "description": "Seleccione todos los problemas que apliquen. Si marcó 5 en la pregunta anterior, seleccione 'Ninguno'.",
+      "options": [
+        { "label_text": "Pronunciación incorrecta" },
+        { "label_text": "Ruido o artefactos de audio" },
+        { "label_text": "Cadencia antinatural (ritmo irregular)" },
+        { "label_text": "Prosodia incorrecta (entonación plana o exagerada)" },
+        { "label_text": "Acento incorrecto o mezclado (no suena a español de España)" },
+        { "label_text": "Pausas antinaturales" },
+        { "label_text": "Respiración antinatural" }
+      ],
+      "allow_multiple": true,
+      "has_other": true,
+      "has_none": true
+    },
+    {
+      "type": "NON_SCORED",
+      "question": "¿Este audio corresponde a un hablante nativo de español de España (castellano peninsular)?",
+      "description": "Determine si el hablante suena como un nativo de España, considerando acento, pronunciación y entonación típicos del español peninsular.",
+      "options": [
+        { "label_text": "Sí, suena como un hablante nativo de España" },
+        { "label_text": "No, NO suena como un hablante nativo de España" }
+      ],
+      "allow_multiple": false,
+      "has_other": false
+    },
+    {
+      "type": "ANNOTATION",
+      "question": "Si el hablante NO suena como nativo de España, indique qué acento cree que tiene (ej: latinoamericano, mexicano, argentino, colombiano, etc.) y cualquier observación adicional.",
+      "description": "Proporcione detalles sobre el acento percibido y cualquier otra observación relevante sobre la calidad del habla."
+    }
+  ]
+}
